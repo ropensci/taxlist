@@ -156,7 +156,10 @@ overview_taxon <- function(object, ConceptID, display, maxsum,
       # Basionym
       temp_name <- Names$Basionym[Names$TaxonConceptID == i]
       if (!is.na(temp_name)) {
-        temp_name <- Names[Names$TaxonConceptID == temp_name, display]
+        temp_name <- object@taxonNames[
+          which(object@taxonNames$TaxonUsageID == temp_name),
+          display
+        ]
         cat("\n")
         cat("# basionym:", "\n")
         cat(paste(temp_name, collapse = " "), "\n")
