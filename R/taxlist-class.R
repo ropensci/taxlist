@@ -238,8 +238,9 @@ setClass("taxlist",
       }
     }
     ## The same for basionyms
-    if (!all(is.na(object@taxonRelations$Basionym))) {
-      if (any(!object@taxonRelations$Basionym %in%
+    idx <- !is.na(object@taxonRelations$Basionym)
+    if (any(idx)) {
+      if (any(!object@taxonRelations$Basionym[idx] %in%
         object@taxonNames$TaxonUsageID)) {
         return(paste(
           "Some 'Basionym' entries in slot",
@@ -249,13 +250,13 @@ setClass("taxlist",
       }
       temp <- object@taxonNames[
         match(
-          object@taxonRelations$Basionym,
+          object@taxonRelations$Basionym[idx],
           object@taxonNames$TaxonUsageID
         ),
         c("TaxonConceptID", "TaxonUsageID")
       ]
       if (any(temp$TaxonConceptID !=
-        object@taxonRelations$TaxonConceptID)) {
+        object@taxonRelations$TaxonConceptID[idx])) {
         return(paste(
           "Some 'Basionym' entries in slot",
           "'taxonRelations' are not matching the",
